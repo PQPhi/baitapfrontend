@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List & API Integration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📝 Todo List & API Integration</h1>
+            <p>Ứng dụng quản lý công việc và hiển thị thông tin từ API</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Todo List Section -->
+            <section class="section todo-section">
+                <h2>📋 Danh Sách Công Việc</h2>
+                
+                <!-- Todo Input -->
+                <div class="todo-input-container">
+                    <input type="text" id="todoInput" placeholder="Nhập công việc mới..." class="todo-input">
+                    <button id="addTodoBtn" class="btn btn-primary">Thêm</button>
+                </div>
+
+                <!-- Todo Search -->
+                <div class="todo-search-container">
+                    <input type="text" id="todoSearch" placeholder="🔍 Tìm kiếm công việc..." class="todo-search">
+                </div>
+
+                <!-- Todo List -->
+                <ul id="todoList" class="todo-list"></ul>
+            </section>
+
+            <!-- Weather API Section -->
+            <section class="section weather-section">
+                <h2>🌤️ Thông Tin Thời Tiết</h2>
+                
+                <div class="weather-input-container">
+                    <input type="text" id="cityInput" placeholder="Nhập tên thành phố..." class="weather-input">
+                    <button id="getWeatherBtn" class="btn btn-primary">Xem Thời Tiết</button>
+                </div>
+
+                <div id="weatherDisplay" class="weather-display"></div>
+            </section>
+
+            <!-- News API Section -->
+            <section class="section news-section">
+                <h2>📰 Tin Tức Mới Nhất</h2>
+                
+                <div class="news-input-container">
+                    <input type="text" id="newsCategory" placeholder="Nhập từ khóa (ví dụ: technology, business)..." class="news-input">
+                    <button id="getNewsBtn" class="btn btn-primary">Tải Tin Tức</button>
+                </div>
+
+                <div id="newsDisplay" class="news-display"></div>
+            </section>
+
+            <!-- Form Validation Section -->
+            <section class="section form-section">
+                <h2>📝 Form Đăng Ký</h2>
+                
+                <form id="registrationForm" class="registration-form">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username" class="form-input">
+                        <span class="error-message" id="usernameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" class="form-input">
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" class="form-input">
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password:</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-input">
+                        <span class="error-message" id="confirmPasswordError"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-submit">Đăng Ký</button>
+                </form>
+            </section>
+
+            <!-- UI Components Section -->
+            <section class="section ui-components-section">
+                <h2>🎨 UI Components</h2>
+
+                <!-- Modal Button -->
+                <div class="component-demo">
+                    <h3>Modal</h3>
+                    <button id="openModalBtn" class="btn btn-secondary">Mở Modal</button>
+                </div>
+
+                <!-- Dropdown -->
+                <div class="component-demo">
+                    <h3>Dropdown</h3>
+                    <div class="dropdown" id="dropdown">
+                        <button class="dropdown-toggle btn btn-secondary">Chọn Tùy Chọn</button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">Tùy chọn 1</a>
+                            <a href="#" class="dropdown-item">Tùy chọn 2</a>
+                            <a href="#" class="dropdown-item">Tùy chọn 3</a>
+                            <a href="#" class="dropdown-item">Tùy chọn 4</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion -->
+                <div class="component-demo">
+                    <h3>Accordion</h3>
+                    <div class="accordion" id="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                Mục 1: Giới thiệu
+                                <span class="accordion-icon">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Đây là nội dung của mục 1. Accordion giúp tổ chức nội dung một cách gọn gàng và dễ dàng truy cập.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                Mục 2: Tính năng
+                                <span class="accordion-icon">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Accordion cho phép người dùng mở và đóng các phần nội dung khác nhau. Chỉ một mục được mở tại một thời điểm.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                Mục 3: Hướng dẫn sử dụng
+                                <span class="accordion-icon">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Click vào tiêu đề để mở hoặc đóng mục. Khi mở một mục mới, mục cũ sẽ tự động đóng lại.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                Mục 4: Thông tin thêm
+                                <span class="accordion-icon">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Accordion được xây dựng hoàn toàn bằng JavaScript thuần, không sử dụng framework hay thư viện nào.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Modal -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <h2>🎉 Modal Demo</h2>
+                <p>Đây là một modal được tạo bằng JavaScript thuần.</p>
+                <p>Bạn có thể đóng modal bằng cách:</p>
+                <ul>
+                    <li>Click vào nút X</li>
+                    <li>Click ra ngoài modal (vùng overlay)</li>
+                    <li>Nhấn phím ESC</li>
+                </ul>
+                <button id="closeModalBtn" class="btn btn-primary">Đóng</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Todo List & API Integration. Được tạo với ❤️ bằng HTML, CSS, JavaScript thuần.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
